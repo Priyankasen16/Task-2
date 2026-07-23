@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Contact Form & To-Do List</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+        }
+
+        /* Navigation (Flexbox) */
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#4CAF50;
+            color:white;
+            padding:15px 30px;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+        }
+
+        nav ul li{
+            margin-left:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+        }
+
+        /* Grid Layout */
+
+        .container{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+            padding:20px;
+        }
+
+        .box{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            margin-bottom:15px;
+            color:#333;
+        }
+
+        /* Contact Form */
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#4CAF50;
+            color:white;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        #error{
+            color:red;
+            margin-bottom:15px;
+        }
+
+        /* To-Do */
+
+        #taskInput{
+            width:70%;
+        }
+
+        ul{
+            margin-top:15px;
+        }
+
+        ul li{
+            background:#eee;
+            padding:10px;
+            margin-top:10px;
+            list-style:none;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            border:none;
+            padding:5px 10px;
+            cursor:pointer;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+            }
+
+            nav ul{
+                margin-top:10px;
+                flex-direction:column;
+                text-align:center;
+            }
+
+            nav ul li{
+                margin:10px 0;
+            }
+
+            .container{
+                grid-template-columns:1fr;
+            }
+
+            #taskInput{
+                width:100%;
+                margin-bottom:10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <h1>My Website</h1>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Tasks</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Main Layout -->
+
+    <div class="container">
+
+        <!-- Contact Form -->
+
+        <div class="box">
+
+            <h2>Contact Form</h2>
+
+            <p id="error"></p>
+
+            <form id="contactForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Your Name">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Your Email">
+
+                <button type="submit">
+                    Submit
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- To Do List -->
+
+        <div class="box">
+
+            <h2>To-Do List</h2>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task">
+
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+            <ul id="taskList"></ul>
+
+        </div>
+
+    </div>
+
+<script>
+
+/* Form Validation */
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name=document.getElementById("name").value.trim();
+
+    let email=document.getElementById("email").value.trim();
+
+    let error=document.getElementById("error");
+
+    let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(name=="" || email==""){
+
+        error.innerHTML="All fields are required.";
+
+        return;
+
+    }
+
+    if(!email.match(emailPattern)){
+
+        error.innerHTML="Enter a valid email.";
+
+        return;
+
+    }
+
+    error.style.color="green";
+
+    error.innerHTML="Form Submitted Successfully!";
+
+});
+
+/* To Do List */
+
+function addTask(){
+
+    let task=document.getElementById("taskInput");
+
+    let text=task.value.trim();
+
+    if(text==""){
+
+        alert("Please enter a task.");
+
+        return;
+
+    }
+
+    let li=document.createElement("li");
+
+    li.innerHTML=text;
+
+    let btn=document.createElement("button");
+
+    btn.innerHTML="Delete";
+
+    btn.className="delete";
+
+    btn.onclick=function(){
+
+        li.remove();
+
+    }
+
+    li.appendChild(btn);
+
+    document.getElementById("taskList").appendChild(li);
+
+    task.value="";
+
+}
+
+</script>
+
+</body>
+</html>
